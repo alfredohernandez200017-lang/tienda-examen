@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Categorías{% endblock %}
+{% block content %}
+<h1>Categorías</h1>
+<p class="desc">
+  Listado de categorías de productos disponibles en la tienda.
+</p>
+<a class="btn" href="{% url 'crear_categoria' %}">+ Agregar categoría</a>
+
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Descripción</th>
+    <th style="width:140px;">Acciones</th>
+  </tr>
+  {% for c in categorias %}
+  <tr>
+    <td>{{ c.nombre }}</td>
+    <td>{{ c.descripcion }}</td>
+    <td>
+      <a class="btn btn-secondary" href="{% url 'editar_categoria' c.pk %}">Editar</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="3">No hay categorías registradas.</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1>Bienvenido a la tienda en línea</h1>
+<p class="desc">
+  Sistema de ejemplo para gestionar categorías y productos de un emprendimiento.
+</p>
+
+<div class="grid">
+  <div class="mini-card">
+    <span class="badge">Navegación</span>
+    <h3>Productos</h3>
+    <p class="desc">Consulta el listado de productos, edítalos y agrega nuevos registros.</p>
+    <a href="{% url 'lista_productos' %}" class="btn">Ver productos</a>
+  </div>
+
+  <div class="mini-card">
+    <span class="badge">Navegación</span>
+    <h3>Categorías</h3>
+    <p class="desc">Administra las categorías que organizan el catálogo de la tienda.</p>
+    <a href="{% url 'lista_categorias' %}" class="btn">Ver categorías</a>
+  </div>
+
+  <div class="mini-card">
+    <span class="badge">Información</span>
+    <h3>Créditos</h3>
+    <p class="desc">Datos del creador del diseño del sitio web para el emprendimiento.</p>
+    <a href="{% url 'creditos' %}" class="btn btn-secondary">Ver créditos</a>
+  </div>
+</div>
+{% endblock %}

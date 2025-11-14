@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Tienda{% endblock %}</title>
+  <style>
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    body{
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8 0, #0f172a 45%, #020617 100%);
+      color:#e5e7eb;
+      min-height:100vh;
+    }
+    .navbar{
+      background:rgba(15,23,42,.9);
+      backdrop-filter:blur(12px);
+      color:white;
+      padding:12px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 10px 30px rgba(15,23,42,.6);
+    }
+    .logo{
+      font-weight:700;
+      letter-spacing:.04em;
+      font-size:18px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .nav-links a{
+      color:#cbd5f5;
+      text-decoration:none;
+      margin-left:18px;
+      font-size:14px;
+      transition:.15s;
+    }
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+    .shell{
+      max-width:1080px;
+      margin:32px auto 40px;
+      padding:0 16px;
+    }
+    .card{
+      background:rgba(15,23,42,.92);
+      border-radius:18px;
+      padding:22px 22px 26px;
+      box-shadow:0 20px 45px rgba(15,23,42,.8);
+      border:1px solid rgba(148,163,184,.35);
+    }
+    h1{
+      font-size:24px;
+      margin-bottom:4px;
+      color:#e5e7eb;
+    }
+    p.desc{
+      color:#9ca3af;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      font-size:14px;
+    }
+    table th, table td{
+      padding:10px 8px;
+      border-bottom:1px solid rgba(31,41,55,.9);
+      text-align:left;
+    }
+    table th{
+      background:rgba(15,23,42,.9);
+      font-weight:600;
+      color:#e5e7eb;
+    }
+    table tr:nth-child(even){
+      background:rgba(15,23,42,.6);
+    }
+    table tr:nth-child(odd){
+      background:rgba(15,23,42,.3);
+    }
+    .btn{
+      display:inline-block;
+      padding:7px 14px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(to right,#22c55e,#16a34a);
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:500;
+      cursor:pointer;
+      transition:.15s;
+    }
+    .btn:hover{
+      filter:brightness(1.05);
+      transform:translateY(-1px);
+    }
+    .btn-secondary{
+      background:linear-gradient(to right,#6b7280,#4b5563);
+    }
+    form p{
+      margin-bottom:10px;
+    }
+    input, select, textarea{
+      width:100%;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid #4b5563;
+      font-size:14px;
+      background:#020617;
+      color:#e5e7eb;
+    }
+    input:focus, select:focus, textarea:focus{
+      outline:none;
+      border-color:#22c55e;
+      box-shadow:0 0 0 1px rgba(34,197,94,.6);
+    }
+    .grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      margin-top:10px;
+    }
+    .mini-card{
+      background:rgba(15,23,42,.9);
+      border-radius:16px;
+      padding:14px 16px;
+      border:1px solid rgba(148,163,184,.35);
+    }
+    .badge{
+      display:inline-block;
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(56,189,248,.16);
+      color:#7dd3fc;
+      margin-bottom:6px;
+    }
+    footer{
+      text-align:center;
+      font-size:12px;
+      color:#9ca3af;
+      margin-bottom:16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🛒 Tienda Online</div>
+    <nav class="nav-links">
+      <a href="{% url 'inicio' %}">Inicio</a>
+      <a href="{% url 'lista_categorias' %}">Categorías</a>
+      <a href="{% url 'lista_productos' %}">Productos</a>
+      <a href="{% url 'creditos' %}">Créditos</a>
+      <a href="{% url 'contacto' %}">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="card">
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+  <footer>
+    Sitio de ejemplo para emprendimiento – Desarrollo Web.
+  </footer>
+</body>
+</html>
